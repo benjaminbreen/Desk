@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://desk.local/schemas/source-item.schema.json",
+  "title": "Desk Source Item",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "schema_version",
+    "privacy_tier",
+    "created_at",
+    "updated_at",
+    "version",
+    "kind",
+    "title",
+    "state",
+    "origin"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "privacy_tier": {
+      "type": "string",
+      "enum": [
+        "P0_LOCAL_ONLY",
+        "P1_DERIVED_PRIVATE",
+        "P2_RESEARCH_SHAREABLE",
+        "P3_EXPORTABLE"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "email_thread",
+        "email_message",
+        "calendar_event",
+        "screenshot",
+        "archive_page",
+        "note",
+        "webpage",
+        "publication",
+        "manual"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "available",
+        "missing",
+        "restricted",
+        "superseded"
+      ]
+    },
+    "project_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "uniqueItems": true,
+      "maxItems": 8
+    },
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "device_id",
+        "capture_method"
+      ],
+      "properties": {
+        "device_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "capture_method": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "folder_watch",
+            "share_extension",
+            "camera",
+            "document_scanner",
+            "gmail_sync",
+            "calendar_sync",
+            "web_research",
+            "import"
+          ]
+        },
+        "external_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        },
+        "deep_link": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2000
+        }
+      }
+    },
+    "occurred_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "captured_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "parent_source_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    },
+    "rights": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 1000
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

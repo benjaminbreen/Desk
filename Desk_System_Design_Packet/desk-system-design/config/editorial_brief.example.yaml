@@ -1,0 +1,37 @@
+version: 2
+owner: Benjamin Breen
+
+# Local editorial synthesis over deliberately saved material is a core workflow.
+# Hosted research remains manual and separately approved.
+
+projects:
+  - id: res_obscura
+    label: Res Obscura
+  - id: ghosts_machine_age
+    label: Ghosts of the Machine Age
+  - id: teaching
+    label: Teaching
+  - id: operations
+    label: Professional and personal operations
+
+research:
+  local_daily_synthesis_enabled: true
+  selected_photos_collection: Res Obscura
+  hacker_news_username: benbreen
+  hacker_news_poll_interval_hours: 24
+  maximum_initial_hn_favorites: 100
+  maximum_primary_daily_leads: 1
+  maximum_secondary_library_leads: 2
+  allow_no_lead: true
+  published_archive_comparison_required: true
+  minimum_sources: 2
+  strong_single_source_exception: true
+  manual_research_only: true
+  editor_may_recommend_no_item: true
+
+deprioritize:
+  - generic AI news
+  - broad trend summaries without an original claim
+  - topics requiring extensive inaccessible research
+  - ideas already covered by Res Obscura
+  - weak connections based only on a shared keyword

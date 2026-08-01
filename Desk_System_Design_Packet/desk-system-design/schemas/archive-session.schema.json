@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://desk.local/schemas/archive-session.schema.json",
+  "title": "Desk Archive Session",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "schema_version",
+    "privacy_tier",
+    "created_at",
+    "updated_at",
+    "version",
+    "project_id",
+    "repository",
+    "session_date",
+    "pages"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "privacy_tier": {
+      "type": "string",
+      "enum": [
+        "P0_LOCAL_ONLY",
+        "P1_DERIVED_PRIVATE",
+        "P2_RESEARCH_SHAREABLE",
+        "P3_EXPORTABLE"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "repository": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "collection": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500
+    },
+    "series": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500
+    },
+    "box": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200
+    },
+    "folder": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300
+    },
+    "call_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300
+    },
+    "date_range": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300
+    },
+    "rights": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 1500
+    },
+    "session_notes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 5000
+    },
+    "session_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "pages": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "page_id",
+          "sequence",
+          "asset_id",
+          "capture_state"
+        ],
+        "properties": {
+          "page_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "page_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100
+          },
+          "asset_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "capture_state": {
+            "type": "string",
+            "enum": [
+              "captured",
+              "uploading",
+              "processing",
+              "ready",
+              "needs_review",
+              "failed"
+            ]
+          },
+          "preferred": {
+            "type": "boolean"
+          },
+          "retake_of": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      }
+    }
+  }
+}

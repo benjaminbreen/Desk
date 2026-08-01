@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="660" viewBox="0 0 1500 660">
+  <rect width="1500" height="660" fill="#fff"/>
+  <style>
+    .h{font:700 16px Helvetica,Arial,sans-serif;letter-spacing:1.5px;fill:#171717}.t{font:600 15px Helvetica,Arial,sans-serif;fill:#171717}.s{font:13px Helvetica,Arial,sans-serif;fill:#626762}.box{fill:#f7f7f4;stroke:#777;stroke-width:1.3}.group{fill:none;stroke:#8d918d;stroke-width:1.4}.cloud{fill:#edf2f5}.local{fill:#eff1ee}.edge{stroke:#6f7470;stroke-width:1.6;fill:none}.dash{stroke:#9b8652;stroke-width:1.4;stroke-dasharray:6 5;fill:none}
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6f7470"/></marker></defs>
+  <rect class="group" x="35" y="90" width="320" height="420" rx="16"/><text class="h" x="195" y="65" text-anchor="middle">iPHONE APP</text>
+  <rect class="box" x="75" y="140" width="240" height="72" rx="8"/><text class="t" x="195" y="174" text-anchor="middle">Today</text><text class="s" x="195" y="194" text-anchor="middle">actions · freshness</text>
+  <rect class="box" x="75" y="260" width="240" height="72" rx="8"/><text class="t" x="195" y="294" text-anchor="middle">Capture</text><text class="s" x="195" y="314" text-anchor="middle">Photos · VisionKit</text>
+  <rect class="box" x="75" y="380" width="240" height="72" rx="8"/><text class="t" x="195" y="414" text-anchor="middle">Library</text><text class="s" x="195" y="434" text-anchor="middle">sources · review</text>
+
+  <rect class="group" x="505" y="120" width="330" height="340" rx="16"/><text class="h" x="670" y="94" text-anchor="middle">PRIVATE iCLOUD</text>
+  <rect class="box cloud" x="550" y="180" width="240" height="78" rx="8"/><text class="t" x="670" y="216" text-anchor="middle">CloudKit records</text><text class="s" x="670" y="237" text-anchor="middle">selected Core Data entities</text>
+  <rect class="box cloud" x="550" y="320" width="240" height="78" rx="8"/><text class="t" x="670" y="356" text-anchor="middle">Managed CKAssets</text><text class="s" x="670" y="377" text-anchor="middle">selected immutable copies</text>
+
+  <rect class="group" x="980" y="55" width="470" height="500" rx="16"/><text class="h" x="1215" y="31" text-anchor="middle">macOS APP</text>
+  <rect class="box local" x="1025" y="105" width="175" height="78" rx="8"/><text class="t" x="1112" y="140" text-anchor="middle">Today / Review</text><text class="s" x="1112" y="161" text-anchor="middle">shared SwiftUI</text>
+  <rect class="box local" x="1230" y="105" width="175" height="78" rx="8"/><text class="t" x="1317" y="140" text-anchor="middle">Cloud-backed store</text><text class="s" x="1317" y="161" text-anchor="middle">cross-device records</text>
+  <rect class="box local" x="1230" y="245" width="175" height="78" rx="8"/><text class="t" x="1317" y="280" text-anchor="middle">Mac-local store</text><text class="s" x="1317" y="301" text-anchor="middle">bodies · indexes</text>
+  <rect class="box local" x="1025" y="385" width="175" height="78" rx="8"/><text class="t" x="1112" y="420" text-anchor="middle">Gmail poller</text><text class="s" x="1112" y="441" text-anchor="middle">personal + UCSC</text>
+  <rect class="box local" x="1230" y="385" width="175" height="78" rx="8"/><text class="t" x="1317" y="420" text-anchor="middle">Local processing</text><text class="s" x="1317" y="441" text-anchor="middle">Vision · optional model</text>
+  <rect class="box local" x="1025" y="480" width="380" height="48" rx="8"/><text class="t" x="1215" y="501" text-anchor="middle">Editorial sources</text><text class="s" x="1215" y="519" text-anchor="middle">selected Photos collection · benbreen HN favorites</text>
+
+  <path class="edge" marker-start="url(#a)" marker-end="url(#a)" d="M315 176 C405 176 455 210 550 218"/><path class="edge" marker-end="url(#a)" d="M315 296 C420 296 455 350 550 358"/><path class="edge" marker-start="url(#a)" marker-end="url(#a)" d="M790 218 C900 218 1110 144 1230 144"/><path class="edge" marker-start="url(#a)" marker-end="url(#a)" d="M790 358 C900 358 1100 190 1230 165"/>
+  <path class="edge" marker-start="url(#a)" marker-end="url(#a)" d="M1200 144 H1230"/><path class="edge" marker-end="url(#a)" d="M1112 385 V323 H1230"/><path class="edge" marker-end="url(#a)" d="M1200 424 H1230 V323"/>
+  <rect x="300" y="585" width="900" height="45" fill="#fffdf7" stroke="#9b8652"/><text class="s" x="750" y="604" text-anchor="middle">Photos keeps originals · Desk reviews only selected collections · Full Gmail bodies remain Mac-local</text><text class="s" x="750" y="621" text-anchor="middle">Today is a live projection with at most one evidence-backed editorial lead</text>
+</svg>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desk — International</title>
+  <style>
+    :root{--paper:#f5f5f2;--ink:#111;--muted:#686864;--line:#c9c9c3;--accent:#d9362b;--white:#fff}
+    *{box-sizing:border-box}
+    html{font-family:Helvetica Neue,Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+    body{margin:0;min-height:100vh}
+    button{font:inherit;color:inherit}
+    .shell{min-height:100vh;display:grid;grid-template-columns:212px 1fr}
+    .rail{padding:26px 22px;border-right:1px solid var(--ink);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+    .brand{font-size:28px;font-weight:800;letter-spacing:-1.5px;margin-bottom:58px}
+    .brand i{display:inline-block;width:9px;height:9px;background:var(--accent);margin-left:3px}
+    .nav{display:grid;gap:0}
+    .nav button{border:0;border-top:1px solid var(--line);background:none;padding:14px 0;text-align:left;cursor:pointer;display:grid;grid-template-columns:28px 1fr;font-weight:600}
+    .nav button:last-child{border-bottom:1px solid var(--line)}
+    .nav button.active{color:var(--accent)}
+    .rail-note{margin-top:auto;font-size:12px;line-height:1.45;color:var(--muted)}
+    .rail-note strong{display:block;color:var(--ink);margin-bottom:5px}
+    main{padding:24px clamp(28px,5vw,76px) 72px;max-width:1500px;width:100%}
+    .topline{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;border-bottom:1px solid var(--ink);padding-bottom:12px;font-size:12px}
+    .topline span:nth-child(n+2){text-align:right}
+    .view{display:none}.view.active{display:block}
+    .date-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;padding:34px 0 40px;align-items:end}
+    h1{font-size:clamp(62px,8vw,128px);line-height:.82;letter-spacing:-.075em;margin:0;font-weight:800}
+    .date-copy{font-size:22px;line-height:1.1;font-weight:650}
+    .weather{font-size:14px;text-align:right;color:var(--muted)}
+    .section{border-top:2px solid var(--ink);margin-top:22px}
+    .section-head{display:grid;grid-template-columns:56px 1fr auto;padding:9px 0 20px;font-size:13px;font-weight:700}
+    .section-head .count{color:var(--muted);font-weight:400}
+    .schedule{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .event{padding:16px 16px 24px 0;min-height:112px;border-right:1px solid var(--line)}
+    .event:not(:first-child){padding-left:16px}.event:last-child{border-right:0}
+    .event time{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+    .event h3{font-size:16px;margin:17px 0 4px;line-height:1.15}.event p{font-size:12px;color:var(--muted);margin:0}
+    .event.alert{border-top:5px solid var(--accent);margin-top:-1px;padding-top:12px}
+    .task{display:grid;grid-template-columns:56px minmax(210px,1.15fr) minmax(210px,1.3fr) 150px;gap:0;border-top:1px solid var(--line);min-height:112px;align-items:stretch}
+    .task:last-child{border-bottom:1px solid var(--line)}
+    .task>div{padding:18px 16px 18px 0}.task>div:not(:first-child){border-left:1px solid var(--line);padding-left:16px}
+    .task .num{font-size:28px;font-weight:700}.task h3{font-size:20px;line-height:1.06;margin:0 0 9px;letter-spacing:-.02em}.task p{font-size:13px;line-height:1.4;color:var(--muted);margin:0}
+    .action{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+    .action button,.text-button{border:0;background:none;text-align:left;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;font-size:13px}
+    .action button:first-child{color:var(--accent);font-weight:700}
+    .task.done{opacity:.42}.task.done h3{text-decoration:line-through}
+    .lower{display:grid;grid-template-columns:1fr 1fr;gap:42px;margin-top:34px}
+    .compact{border-top:2px solid var(--ink)}
+    .compact h2{font-size:13px;margin:9px 0 18px;display:flex;justify-content:space-between}
+    .row{display:grid;grid-template-columns:90px 1fr auto;gap:15px;border-top:1px solid var(--line);padding:14px 0;font-size:13px;line-height:1.35}
+    .row strong{font-size:14px}.row .meta{color:var(--muted)}
+    .repair{background:var(--ink);color:var(--white);padding:22px;margin-top:2px}
+    .repair h3{font-size:20px;margin:0 0 18px}.repair p{color:#cfcfca;font-size:13px;line-height:1.45;max-width:55ch}.repair button{border:1px solid #777;background:none;color:white;padding:9px 12px;cursor:pointer;margin-right:8px;border-radius:2px}
+    .fresh{display:grid;grid-template-columns:56px 1fr;padding-top:11px;margin-top:42px;border-top:1px solid var(--ink);font-size:12px;color:var(--muted)}
+    .view-title{display:grid;grid-template-columns:2fr 1fr;padding:52px 0 36px;border-bottom:2px solid var(--ink)}
+    .view-title h1{font-size:clamp(54px,7vw,100px)}.view-title p{align-self:end;margin:0;color:var(--muted);line-height:1.4}
+    .capture-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:0;margin-top:34px}
+    .capture-action{grid-column:span 4;min-height:190px;border-top:1px solid var(--ink);border-right:1px solid var(--line);padding:18px;cursor:pointer;background:transparent;text-align:left;position:relative}
+    .capture-action:nth-child(n+4){grid-column:span 6}.capture-action:hover{background:white}.capture-action b{font-size:24px;letter-spacing:-.03em}.capture-action span{position:absolute;bottom:18px;left:18px;font-size:12px;color:var(--muted)}
+    .library-tools{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin:30px 0}.search{border:0;border-bottom:2px solid var(--ink);background:transparent;font:inherit;font-size:30px;padding:8px 0;outline:0}.filters{align-self:end;font-size:13px;color:var(--muted);text-align:right}
+    .source-row{display:grid;grid-template-columns:110px 1.2fr 1fr 120px;gap:18px;padding:17px 0;border-top:1px solid var(--line);font-size:13px}.source-row:last-child{border-bottom:1px solid var(--line)}.source-row strong{font-size:16px}.source-row .type{color:var(--accent);font-weight:700}.source-row .muted{color:var(--muted)}
+    @media(max-width:840px){.shell{display:block}.rail{height:auto;position:static;border-right:0;border-bottom:1px solid var(--ink);padding:16px 18px;display:grid;grid-template-columns:1fr auto}.brand{margin:0}.nav{display:flex;gap:18px}.nav button{border:0!important;display:block;padding:6px}.nav button span:first-child,.rail-note{display:none}main{padding:14px 18px 60px}.topline{grid-template-columns:1fr auto}.topline span:nth-child(2){display:none}.date-grid{grid-template-columns:1fr auto}.date-copy{display:none}.schedule{grid-template-columns:1fr 1fr}.event:nth-child(2){border-right:0}.event:nth-child(n+3){border-top:1px solid var(--line)}.task{grid-template-columns:40px 1fr}.task>div:nth-child(3){grid-column:2;border-left:1px solid var(--line);padding-top:0}.task .action{grid-column:2;flex-direction:row;justify-content:flex-start;border-left:1px solid var(--line);padding-top:0}.lower{grid-template-columns:1fr}.capture-action{grid-column:span 6!important}.source-row{grid-template-columns:75px 1fr}.source-row>*:nth-child(n+3){display:none}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">Desk<i></i></div>
+    <nav class="nav" aria-label="Primary">
+      <button class="active" data-target="today"><span>01</span><span>Today</span></button>
+      <button data-target="capture"><span>02</span><span>Capture</span></button>
+      <button data-target="library"><span>03</span><span>Library</span></button>
+    </nav>
+    <div class="rail-note"><strong>Mac online</strong>Cloud sync 4 min ago<br>Gmail 18 min ago</div>
+  </aside>
+  <main>
+    <div class="topline"><span>Option 01 / International</span><span>Friday</span><span>31 July 2026</span></div>
+
+    <section id="today" class="view active">
+      <div class="date-grid"><h1>Today</h1><div class="date-copy">Friday<br>31 July</div><div class="weather">Santa Cruz<br>61° / marine layer</div></div>
+      <section class="section"><div class="section-head"><span>01</span><span>Schedule</span><span class="count">4 events</span></div>
+        <div class="schedule">
+          <article class="event"><time>09:00–09:50</time><h3>Graduate seminar</h3><p>Humanities 1 · Room 202</p></article>
+          <article class="event alert"><time>11:00–11:30</time><h3>Dean’s office</h3><p>Bring revised budget note</p></article>
+          <article class="event"><time>13:30–14:30</time><h3>Office hours</h3><p>Three appointments</p></article>
+          <article class="event"><time>16:00–17:00</time><h3>Open writing block</h3><p>Ghosts, chapter four</p></article>
+        </div>
+      </section>
+      <section class="section"><div class="section-head"><span>02</span><span>Must do</span><span class="count">3 selected / 12 open</span></div>
+        <article class="task"><div class="num">1</div><div><h3>Send revised grant budget</h3><p>Due today · High consequence</p></div><div><p>Maria asked for the corrected personnel line before the committee packet closes.</p></div><div class="action"><button>Mark done</button><button>Open source ↗</button></div></article>
+        <article class="task"><div class="num">2</div><div><h3>Read Ruiz dissertation chapter</h3><p>Meeting Monday · 26 pages</p></div><div><p>Smallest next action: read pp. 1–12 before lunch and mark questions.</p></div><div class="action"><button>Mark done</button><button>Open PDF ↗</button></div></article>
+        <article class="task"><div class="num">3</div><div><h3>Confirm archival permissions</h3><p>Waiting since Tuesday</p></div><div><p>The Bancroft reproduction form needs your project description.</p></div><div class="action"><button>Mark done</button><button>Open email ↗</button></div></article>
+      </section>
+      <div class="lower">
+        <section class="compact"><h2><span>03 / Needs reply</span><span>2</span></h2>
+          <div class="row"><span class="meta">2 days</span><div><strong>Leila Morgan</strong><br>Can you join the October workshop?</div><button class="text-button">Gmail ↗</button></div>
+          <div class="row"><span class="meta">4 days</span><div><strong>Tomoko Sato</strong><br>Confirm image credit wording</div><button class="text-button">Gmail ↗</button></div>
+        </section>
+        <section class="compact"><h2><span>04 / Repair</span><span>1</span></h2>
+          <div class="repair"><h3>Recommendation letter</h3><p>The requested date passed yesterday. Send a short acknowledgment now and ask whether the letter is still useful.</p><button>Open thread</button><button>Mark fixed</button></div>
+        </section>
+      </div>
+      <div class="fresh"><span>05</span><span>Current through 06:38 — personal Gmail 18m · UCSC Gmail 21m · calendars 2m · CloudKit 4m</span></div>
+    </section>
+
+    <section id="capture" class="view"><div class="view-title"><h1>Capture</h1><p>Save first. Describe later.<br>Photos keeps the original; Desk makes a managed copy.</p></div>
+      <div class="capture-grid">
+        <button class="capture-action"><b>Scan documents</b><span>Multi-page / archive session</span></button>
+        <button class="capture-action"><b>Camera</b><span>One page or object</span></button>
+        <button class="capture-action"><b>Import from Photos</b><span>Existing screenshots and photographs</span></button>
+        <button class="capture-action"><b>Quick note</b><span>No categorization required</span></button>
+        <button class="capture-action"><b>Add commitment</b><span>What · when · smallest next action</span></button>
+      </div>
+    </section>
+
+    <section id="library" class="view"><div class="view-title"><h1>Library</h1><p>Sources, commitments, and archive sessions.<br>Review only where judgment is needed.</p></div>
+      <div class="library-tools"><input class="search" value="psychical research" aria-label="Search"><div class="filters">All sources · All projects · 1840–2026</div></div>
+      <div class="source-row"><span class="type">ARCHIVE</span><strong>SPR correspondence, box 14</strong><span class="muted">24 pages · OCR reviewed</span><span>Today</span></div>
+      <div class="source-row"><span class="type">PHOTO</span><strong>Automatic writing apparatus</strong><span class="muted">Ghosts · 3 linked notes</span><span>Yesterday</span></div>
+      <div class="source-row"><span class="type">EMAIL</span><strong>Workshop invitation: histories of mind</strong><span class="muted">1 commitment · source local</span><span>29 Jul</span></div>
+      <div class="source-row"><span class="type">NOTE</span><strong>Galton’s composite portrait as interface</strong><span class="muted">Res Obscura · hold</span><span>27 Jul</span></div>
+    </section>
+  </main>
+</div>
+<script>
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button,.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.target).classList.add('active')}));
+document.querySelectorAll('.task .action button:first-child').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.task');t.classList.toggle('done');b.textContent=t.classList.contains('done')?'Completed':'Mark done'}));
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+version: 2
+fail_closed: true
+
+defaults:
+  gmail_body:
+    sync_scope: local_only
+    hosted_research_allowed: false
+    export_allowed: false
+  derived_commitment:
+    sync_scope: private_icloud
+    hosted_research_allowed: false
+    export_allowed: false
+  selected_capture:
+    sync_scope: private_icloud
+    hosted_research_allowed: false
+    export_allowed: false
+  public_source_metadata:
+    sync_scope: private_icloud
+    hosted_research_allowed: true
+    export_allowed: true
+
+rules:
+  missing_capability_blocks_action: true
+  full_gmail_bodies_private_icloud: never
+  photos_original_mutation: never
+  hosted_research_requires_exact_preview: true
+  export_requires_rights_review: true
+  notification_content: minimal
+  external_write_actions: disabled
+

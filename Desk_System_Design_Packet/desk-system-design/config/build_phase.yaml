@@ -1,0 +1,7 @@
+active_milestone: 0
+milestone_name: native_foundation_and_sync_proof
+allow_later_milestone_stubs: false
+external_write_actions_enabled: false
+hosted_backend_enabled: false
+notes: "Change only through an explicit human decision and documented issue."
+

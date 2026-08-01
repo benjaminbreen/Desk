@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://desk.local/schemas/commitment.schema.json",
+  "title": "Desk Commitment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "schema_version",
+    "privacy_tier",
+    "created_at",
+    "updated_at",
+    "version",
+    "title",
+    "status",
+    "certainty",
+    "responsible_party",
+    "due_semantics",
+    "urgency",
+    "importance",
+    "next_action",
+    "project_id",
+    "sources",
+    "origin_type"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "privacy_tier": {
+      "type": "string",
+      "enum": [
+        "P0_LOCAL_ONLY",
+        "P1_DERIVED_PRIVATE",
+        "P2_RESEARCH_SHAREABLE",
+        "P3_EXPORTABLE"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2000
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "suggested",
+        "confirmed",
+        "in_progress",
+        "waiting",
+        "completed",
+        "dismissed",
+        "superseded"
+      ]
+    },
+    "certainty": {
+      "type": "string",
+      "enum": [
+        "confirmed",
+        "likely",
+        "ambiguous"
+      ]
+    },
+    "responsible_party": {
+      "type": "string",
+      "enum": [
+        "user",
+        "other",
+        "shared",
+        "unknown"
+      ]
+    },
+    "due_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "due_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "due_semantics": {
+      "type": "string",
+      "enum": [
+        "explicit_timestamp",
+        "explicit_date",
+        "relative_phrase",
+        "inferred_date",
+        "none"
+      ]
+    },
+    "due_phrase": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200
+    },
+    "urgency": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "high",
+        "normal",
+        "low"
+      ]
+    },
+    "importance": {
+      "type": "string",
+      "enum": [
+        "high",
+        "normal",
+        "low"
+      ]
+    },
+    "next_action": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "repair_action": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500
+    },
+    "waiting_on": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 240
+    },
+    "follow_up_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "origin_type": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "extracted",
+        "imported"
+      ]
+    },
+    "source_summary": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "source_kind"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "source_kind": {
+            "type": "string",
+            "enum": [
+              "email_thread",
+              "email_message",
+              "calendar_event",
+              "screenshot",
+              "archive_page",
+              "note",
+              "webpage",
+              "publication",
+              "manual"
+            ]
+          },
+          "locator": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 500
+          },
+          "excerpt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 500
+          },
+          "local_only": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 12
+    },
+    "model_run_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    },
+    "completed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "dismissed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "origin_type": {
+            "const": "manual"
+          }
+        }
+      },
+      "then": {},
+      "else": {
+        "properties": {
+          "sources": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "due_semantics": {
+            "enum": [
+              "explicit_timestamp",
+              "relative_phrase",
+              "inferred_date"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "due_at"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "due_semantics": {
+            "const": "explicit_date"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "due_date"
+        ]
+      }
+    }
+  ]
+}

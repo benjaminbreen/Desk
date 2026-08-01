@@ -1,0 +1,487 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		100000000000000000000001 /* DeskApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000001 /* DeskApp.swift */; };
+		100000000000000000000002 /* DeskDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000002 /* DeskDestination.swift */; };
+		100000000000000000000003 /* DeskRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000003 /* DeskRootView.swift */; };
+		100000000000000000000004 /* DeskStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000004 /* DeskStyle.swift */; };
+		100000000000000000000005 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000005 /* TodayView.swift */; };
+		100000000000000000000006 /* CaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000006 /* CaptureView.swift */; };
+		100000000000000000000007 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000007 /* LibraryView.swift */; };
+		100000000000000000000011 /* DeskApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000001 /* DeskApp.swift */; };
+		100000000000000000000012 /* DeskDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000002 /* DeskDestination.swift */; };
+		100000000000000000000013 /* DeskRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000003 /* DeskRootView.swift */; };
+		100000000000000000000014 /* DeskStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000004 /* DeskStyle.swift */; };
+		100000000000000000000015 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000005 /* TodayView.swift */; };
+		100000000000000000000016 /* CaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000006 /* CaptureView.swift */; };
+		100000000000000000000017 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000007 /* LibraryView.swift */; };
+		100000000000000000000021 /* DeskCore in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000001 /* DeskCore */; };
+		100000000000000000000022 /* DeskCore in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000002 /* DeskCore */; };
+		100000000000000000000023 /* DeskPersistence in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000003 /* DeskPersistence */; };
+		100000000000000000000024 /* DeskPersistence in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000004 /* DeskPersistence */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		200000000000000000000001 /* DeskApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeskApp.swift; sourceTree = "<group>"; };
+		200000000000000000000002 /* DeskDestination.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeskDestination.swift; sourceTree = "<group>"; };
+		200000000000000000000003 /* DeskRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeskRootView.swift; sourceTree = "<group>"; };
+		200000000000000000000004 /* DeskStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeskStyle.swift; sourceTree = "<group>"; };
+		200000000000000000000005 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		200000000000000000000006 /* CaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureView.swift; sourceTree = "<group>"; };
+		200000000000000000000007 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		200000000000000000000010 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		200000000000000000000011 /* Secrets.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig.example; sourceTree = "<group>"; };
+		200000000000000000000020 /* Desk iOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Desk.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		200000000000000000000021 /* Desk macOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Desk.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		300000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000000000000000000021 /* DeskCore in Frameworks */,
+				100000000000000000000023 /* DeskPersistence in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		300000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000000000000000000022 /* DeskCore in Frameworks */,
+				100000000000000000000024 /* DeskPersistence in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		400000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				400000000000000000000002 /* Apps */,
+				400000000000000000000010 /* Config */,
+				400000000000000000000020 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		400000000000000000000002 /* Apps */ = {
+			isa = PBXGroup;
+			children = (
+				400000000000000000000003 /* DeskApp */,
+			);
+			path = Apps;
+			sourceTree = "<group>";
+		};
+		400000000000000000000003 /* DeskApp */ = {
+			isa = PBXGroup;
+			children = (
+				400000000000000000000004 /* App */,
+				400000000000000000000005 /* Features */,
+				400000000000000000000009 /* Style */,
+			);
+			path = DeskApp;
+			sourceTree = "<group>";
+		};
+		400000000000000000000004 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000001 /* DeskApp.swift */,
+				200000000000000000000002 /* DeskDestination.swift */,
+				200000000000000000000003 /* DeskRootView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		400000000000000000000005 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				400000000000000000000006 /* Today */,
+				400000000000000000000007 /* Capture */,
+				400000000000000000000008 /* Library */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		400000000000000000000006 /* Today */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000005 /* TodayView.swift */,
+			);
+			path = Today;
+			sourceTree = "<group>";
+		};
+		400000000000000000000007 /* Capture */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000006 /* CaptureView.swift */,
+			);
+			path = Capture;
+			sourceTree = "<group>";
+		};
+		400000000000000000000008 /* Library */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000007 /* LibraryView.swift */,
+			);
+			path = Library;
+			sourceTree = "<group>";
+		};
+		400000000000000000000009 /* Style */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000004 /* DeskStyle.swift */,
+			);
+			path = Style;
+			sourceTree = "<group>";
+		};
+		400000000000000000000010 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000010 /* Base.xcconfig */,
+				200000000000000000000011 /* Secrets.xcconfig.example */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		400000000000000000000020 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000020 /* Desk iOS.app */,
+				200000000000000000000021 /* Desk macOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		500000000000000000000001 /* Desk iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 600000000000000000000001 /* Build configuration list for PBXNativeTarget "Desk iOS" */;
+			buildPhases = (
+				700000000000000000000001 /* Sources */,
+				300000000000000000000001 /* Frameworks */,
+				800000000000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Desk iOS";
+			packageProductDependencies = (
+				A00000000000000000000001 /* DeskCore */,
+				A00000000000000000000003 /* DeskPersistence */,
+			);
+			productName = Desk;
+			productReference = 200000000000000000000020 /* Desk iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		500000000000000000000002 /* Desk macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 600000000000000000000002 /* Build configuration list for PBXNativeTarget "Desk macOS" */;
+			buildPhases = (
+				700000000000000000000002 /* Sources */,
+				300000000000000000000002 /* Frameworks */,
+				800000000000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Desk macOS";
+			packageProductDependencies = (
+				A00000000000000000000002 /* DeskCore */,
+				A00000000000000000000004 /* DeskPersistence */,
+			);
+			productName = Desk;
+			productReference = 200000000000000000000021 /* Desk macOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		900000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					500000000000000000000001 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+					500000000000000000000002 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = 600000000000000000000000 /* Build configuration list for PBXProject "Desk" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 400000000000000000000001;
+			packageReferences = (
+				B00000000000000000000001 /* XCLocalSwiftPackageReference "Packages/DeskCore" */,
+				B00000000000000000000002 /* XCLocalSwiftPackageReference "Packages/DeskPersistence" */,
+			);
+			productRefGroup = 400000000000000000000020 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				500000000000000000000001 /* Desk iOS */,
+				500000000000000000000002 /* Desk macOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		800000000000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		800000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		700000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000000000000000000001 /* DeskApp.swift in Sources */,
+				100000000000000000000002 /* DeskDestination.swift in Sources */,
+				100000000000000000000003 /* DeskRootView.swift in Sources */,
+				100000000000000000000004 /* DeskStyle.swift in Sources */,
+				100000000000000000000005 /* TodayView.swift in Sources */,
+				100000000000000000000006 /* CaptureView.swift in Sources */,
+				100000000000000000000007 /* LibraryView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		700000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000000000000000000011 /* DeskApp.swift in Sources */,
+				100000000000000000000012 /* DeskDestination.swift in Sources */,
+				100000000000000000000013 /* DeskRootView.swift in Sources */,
+				100000000000000000000014 /* DeskStyle.swift in Sources */,
+				100000000000000000000015 /* TodayView.swift in Sources */,
+				100000000000000000000016 /* CaptureView.swift in Sources */,
+				100000000000000000000017 /* LibraryView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		C00000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 200000000000000000000010 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C00000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 200000000000000000000010 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C00000000000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 200000000000000000000010 /* Base.xcconfig */;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Desk;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DESK_BUNDLE_ID_PREFIX).Desk.iOS";
+				PRODUCT_NAME = Desk;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		C00000000000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 200000000000000000000010 /* Base.xcconfig */;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Desk;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DESK_BUNDLE_ID_PREFIX).Desk.iOS";
+				PRODUCT_NAME = Desk;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		C00000000000000000000021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 200000000000000000000010 /* Base.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Desk;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DESK_BUNDLE_ID_PREFIX).Desk.macOS";
+				PRODUCT_NAME = Desk;
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		C00000000000000000000022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 200000000000000000000010 /* Base.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Desk;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DESK_BUNDLE_ID_PREFIX).Desk.macOS";
+				PRODUCT_NAME = Desk;
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		600000000000000000000000 /* Build configuration list for PBXProject "Desk" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C00000000000000000000001 /* Debug */,
+				C00000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		600000000000000000000001 /* Build configuration list for PBXNativeTarget "Desk iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C00000000000000000000011 /* Debug */,
+				C00000000000000000000012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		600000000000000000000002 /* Build configuration list for PBXNativeTarget "Desk macOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C00000000000000000000021 /* Debug */,
+				C00000000000000000000022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		B00000000000000000000001 /* XCLocalSwiftPackageReference "Packages/DeskCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/DeskCore;
+		};
+		B00000000000000000000002 /* XCLocalSwiftPackageReference "Packages/DeskPersistence" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/DeskPersistence;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A00000000000000000000001 /* DeskCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B00000000000000000000001 /* XCLocalSwiftPackageReference "Packages/DeskCore" */;
+			productName = DeskCore;
+		};
+		A00000000000000000000002 /* DeskCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B00000000000000000000001 /* XCLocalSwiftPackageReference "Packages/DeskCore" */;
+			productName = DeskCore;
+		};
+		A00000000000000000000003 /* DeskPersistence */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B00000000000000000000002 /* XCLocalSwiftPackageReference "Packages/DeskPersistence" */;
+			productName = DeskPersistence;
+		};
+		A00000000000000000000004 /* DeskPersistence */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B00000000000000000000002 /* XCLocalSwiftPackageReference "Packages/DeskPersistence" */;
+			productName = DeskPersistence;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 900000000000000000000001 /* Project object */;
+}

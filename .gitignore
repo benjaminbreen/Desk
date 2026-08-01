@@ -1,0 +1,29 @@
+# Apple and Xcode
+.DS_Store
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.xcscmblueprint
+
+# Swift Package Manager
+.build/
+.swiftpm/xcode/package.xcworkspace/xcuserdata/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+Config/Secrets.xcconfig
+GoogleService-Info.plist
+*.p12
+*.mobileprovision
+
+# Local application data and diagnostics
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.storedata
+Logs/
+ManagedAssets/
+

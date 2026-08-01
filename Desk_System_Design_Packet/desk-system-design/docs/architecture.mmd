@@ -1,0 +1,38 @@
+flowchart LR
+  subgraph PHONE[iPhone app]
+    Today[Today]
+    Capture[Capture / Photos / VisionKit]
+    Library[Library / Review]
+  end
+
+  subgraph CLOUD[User's private iCloud]
+    Records[(CloudKit records)]
+    Assets[(Selected CKAssets)]
+  end
+
+  subgraph MAC[macOS app]
+    MacUI[Today / Review / Library]
+    CloudStore[(Cloud-backed Core Data)]
+    LocalStore[(Mac-local Core Data)]
+    Gmail[Gmail polling\npersonal + UCSC]
+    PhotoWatch[Selected Photos watcher]
+    HN[HN favorites importer]
+    Vision[Apple Vision OCR]
+    Model[Optional local model]
+  end
+
+  Today <--> Records
+  Library <--> Records
+  Capture --> Assets
+  Records <--> CloudStore
+  Assets <--> CloudStore
+  MacUI <--> CloudStore
+  Gmail --> LocalStore
+  Gmail --> CloudStore
+  PhotoWatch --> LocalStore
+  PhotoWatch --> CloudStore
+  HN --> LocalStore
+  HN --> CloudStore
+  Vision --> CloudStore
+  Model --> LocalStore
+  Model --> CloudStore

@@ -1,0 +1,25 @@
+version: 2
+timezone: America/Los_Angeles
+
+workdays: [Monday, Tuesday, Wednesday, Thursday, Friday]
+
+today:
+  local_reminder_enabled: true
+  local_reminder_time: "06:45"
+  maximum_must_do: 3
+  maximum_needs_reply: 3
+  maximum_repairs: 2
+
+gmail:
+  poll_on_mac_launch: true
+  poll_while_mac_app_active_minutes: 15
+  catch_up_on_mac_wake: true
+  body_cache_days: 90
+
+notifications:
+  content: minimal
+  quiet_hours_start: "21:00"
+  quiet_hours_end: "06:30"
+
+quiet_dates: []
+

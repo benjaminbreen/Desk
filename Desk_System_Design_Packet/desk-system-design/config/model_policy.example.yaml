@@ -1,0 +1,27 @@
+version: 2
+
+ocr:
+  authority: apple_vision
+
+local_model:
+  enabled: false
+  runtime: ollama
+  base_url: http://127.0.0.1:11434
+  model: ""
+  require_typed_output: true
+  default_timeout_seconds: 90
+
+hosted_research:
+  enabled: false
+  model: ""
+  per_request_max_usd: 0.50
+  monthly_max_usd: 10.00
+  requires_exact_disclosure_preview: true
+
+rules:
+  core_features_require_model: false
+  model_may_confirm_ambiguous_commitment: false
+  model_may_overwrite_ocr: false
+  model_may_change_capabilities: false
+  model_may_call_arbitrary_tools: false
+

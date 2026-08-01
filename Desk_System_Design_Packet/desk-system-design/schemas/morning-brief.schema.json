@@ -1,0 +1,1128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://desk.local/schemas/morning-brief.schema.json",
+  "title": "Desk Morning Brief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "schema_version",
+    "user_local_date",
+    "timezone",
+    "generated_at",
+    "freshness",
+    "schedule",
+    "must_do",
+    "needs_reply",
+    "repairs",
+    "waiting",
+    "editorial",
+    "system_health"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "user_local_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "freshness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calendar",
+        "gmail",
+        "local_worker"
+      ],
+      "properties": {
+        "calendar": {
+          "$ref": "#/$defs/freshness"
+        },
+        "gmail": {
+          "$ref": "#/$defs/freshness"
+        },
+        "local_worker": {
+          "$ref": "#/$defs/freshness"
+        }
+      }
+    },
+    "headline_warning": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 400
+    },
+    "schedule": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item_id",
+          "kind",
+          "title",
+          "rationale",
+          "next_action",
+          "certainty",
+          "sources"
+        ],
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "schedule",
+              "must_do",
+              "needs_reply",
+              "repair",
+              "waiting",
+              "editorial",
+              "system_health"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "next_action": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 300
+          },
+          "due_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "certainty": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely",
+              "ambiguous",
+              "not_applicable"
+            ]
+          },
+          "deep_link": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source_id",
+                "source_kind"
+              ],
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "source_kind": {
+                  "type": "string",
+                  "enum": [
+                    "email_thread",
+                    "email_message",
+                    "calendar_event",
+                    "screenshot",
+                    "archive_page",
+                    "note",
+                    "webpage",
+                    "publication",
+                    "manual"
+                  ]
+                },
+                "locator": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 500
+                },
+                "excerpt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 500
+                },
+                "local_only": {
+                  "type": "boolean",
+                  "default": false
+                }
+              }
+            },
+            "minItems": 0,
+            "maxItems": 12
+          }
+        }
+      },
+      "maxItems": 12
+    },
+    "must_do": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item_id",
+          "kind",
+          "title",
+          "rationale",
+          "next_action",
+          "certainty",
+          "sources"
+        ],
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "schedule",
+              "must_do",
+              "needs_reply",
+              "repair",
+              "waiting",
+              "editorial",
+              "system_health"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "next_action": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 300
+          },
+          "due_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "certainty": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely",
+              "ambiguous",
+              "not_applicable"
+            ]
+          },
+          "deep_link": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source_id",
+                "source_kind"
+              ],
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "source_kind": {
+                  "type": "string",
+                  "enum": [
+                    "email_thread",
+                    "email_message",
+                    "calendar_event",
+                    "screenshot",
+                    "archive_page",
+                    "note",
+                    "webpage",
+                    "publication",
+                    "manual"
+                  ]
+                },
+                "locator": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 500
+                },
+                "excerpt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 500
+                },
+                "local_only": {
+                  "type": "boolean",
+                  "default": false
+                }
+              }
+            },
+            "minItems": 0,
+            "maxItems": 12
+          }
+        }
+      },
+      "maxItems": 3
+    },
+    "needs_reply": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item_id",
+          "kind",
+          "title",
+          "rationale",
+          "next_action",
+          "certainty",
+          "sources"
+        ],
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "schedule",
+              "must_do",
+              "needs_reply",
+              "repair",
+              "waiting",
+              "editorial",
+              "system_health"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "next_action": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 300
+          },
+          "due_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "certainty": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely",
+              "ambiguous",
+              "not_applicable"
+            ]
+          },
+          "deep_link": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source_id",
+                "source_kind"
+              ],
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "source_kind": {
+                  "type": "string",
+                  "enum": [
+                    "email_thread",
+                    "email_message",
+                    "calendar_event",
+                    "screenshot",
+                    "archive_page",
+                    "note",
+                    "webpage",
+                    "publication",
+                    "manual"
+                  ]
+                },
+                "locator": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 500
+                },
+                "excerpt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 500
+                },
+                "local_only": {
+                  "type": "boolean",
+                  "default": false
+                }
+              }
+            },
+            "minItems": 0,
+            "maxItems": 12
+          }
+        }
+      },
+      "maxItems": 3
+    },
+    "repairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item_id",
+          "kind",
+          "title",
+          "rationale",
+          "next_action",
+          "certainty",
+          "sources"
+        ],
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "schedule",
+              "must_do",
+              "needs_reply",
+              "repair",
+              "waiting",
+              "editorial",
+              "system_health"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "next_action": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 300
+          },
+          "due_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "certainty": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely",
+              "ambiguous",
+              "not_applicable"
+            ]
+          },
+          "deep_link": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source_id",
+                "source_kind"
+              ],
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "source_kind": {
+                  "type": "string",
+                  "enum": [
+                    "email_thread",
+                    "email_message",
+                    "calendar_event",
+                    "screenshot",
+                    "archive_page",
+                    "note",
+                    "webpage",
+                    "publication",
+                    "manual"
+                  ]
+                },
+                "locator": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 500
+                },
+                "excerpt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 500
+                },
+                "local_only": {
+                  "type": "boolean",
+                  "default": false
+                }
+              }
+            },
+            "minItems": 0,
+            "maxItems": 12
+          }
+        }
+      },
+      "maxItems": 2
+    },
+    "waiting": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item_id",
+          "kind",
+          "title",
+          "rationale",
+          "next_action",
+          "certainty",
+          "sources"
+        ],
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "schedule",
+              "must_do",
+              "needs_reply",
+              "repair",
+              "waiting",
+              "editorial",
+              "system_health"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "next_action": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 300
+          },
+          "due_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "certainty": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely",
+              "ambiguous",
+              "not_applicable"
+            ]
+          },
+          "deep_link": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source_id",
+                "source_kind"
+              ],
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "source_kind": {
+                  "type": "string",
+                  "enum": [
+                    "email_thread",
+                    "email_message",
+                    "calendar_event",
+                    "screenshot",
+                    "archive_page",
+                    "note",
+                    "webpage",
+                    "publication",
+                    "manual"
+                  ]
+                },
+                "locator": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 500
+                },
+                "excerpt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 500
+                },
+                "local_only": {
+                  "type": "boolean",
+                  "default": false
+                }
+              }
+            },
+            "minItems": 0,
+            "maxItems": 12
+          }
+        }
+      },
+      "maxItems": 5
+    },
+    "editorial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary",
+        "secondary"
+      ],
+      "properties": {
+        "primary": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "item_id",
+                "kind",
+                "title",
+                "rationale",
+                "next_action",
+                "certainty",
+                "sources"
+              ],
+              "properties": {
+                "item_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "schedule",
+                    "must_do",
+                    "needs_reply",
+                    "repair",
+                    "waiting",
+                    "editorial",
+                    "system_health"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "rationale": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "next_action": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 300
+                },
+                "due_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "certainty": {
+                  "type": "string",
+                  "enum": [
+                    "confirmed",
+                    "likely",
+                    "ambiguous",
+                    "not_applicable"
+                  ]
+                },
+                "deep_link": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 2000
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "source_id",
+                      "source_kind"
+                    ],
+                    "properties": {
+                      "source_id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "source_kind": {
+                        "type": "string",
+                        "enum": [
+                          "email_thread",
+                          "email_message",
+                          "calendar_event",
+                          "screenshot",
+                          "archive_page",
+                          "note",
+                          "webpage",
+                          "publication",
+                          "manual"
+                        ]
+                      },
+                      "locator": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 500
+                      },
+                      "excerpt": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 500
+                      },
+                      "local_only": {
+                        "type": "boolean",
+                        "default": false
+                      }
+                    }
+                  },
+                  "minItems": 0,
+                  "maxItems": 12
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "secondary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item_id",
+              "kind",
+              "title",
+              "rationale",
+              "next_action",
+              "certainty",
+              "sources"
+            ],
+            "properties": {
+              "item_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "schedule",
+                  "must_do",
+                  "needs_reply",
+                  "repair",
+                  "waiting",
+                  "editorial",
+                  "system_health"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "next_action": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 300
+              },
+              "due_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "certainty": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "likely",
+                  "ambiguous",
+                  "not_applicable"
+                ]
+              },
+              "deep_link": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 2000
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "source_id",
+                    "source_kind"
+                  ],
+                  "properties": {
+                    "source_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "source_kind": {
+                      "type": "string",
+                      "enum": [
+                        "email_thread",
+                        "email_message",
+                        "calendar_event",
+                        "screenshot",
+                        "archive_page",
+                        "note",
+                        "webpage",
+                        "publication",
+                        "manual"
+                      ]
+                    },
+                    "locator": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 500
+                    },
+                    "excerpt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 500
+                    },
+                    "local_only": {
+                      "type": "boolean",
+                      "default": false
+                    }
+                  }
+                },
+                "minItems": 0,
+                "maxItems": 12
+              }
+            }
+          },
+          "maxItems": 2
+        }
+      }
+    },
+    "system_health": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item_id",
+          "kind",
+          "title",
+          "rationale",
+          "next_action",
+          "certainty",
+          "sources"
+        ],
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "schedule",
+              "must_do",
+              "needs_reply",
+              "repair",
+              "waiting",
+              "editorial",
+              "system_health"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "next_action": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 300
+          },
+          "due_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "certainty": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "likely",
+              "ambiguous",
+              "not_applicable"
+            ]
+          },
+          "deep_link": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source_id",
+                "source_kind"
+              ],
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "source_kind": {
+                  "type": "string",
+                  "enum": [
+                    "email_thread",
+                    "email_message",
+                    "calendar_event",
+                    "screenshot",
+                    "archive_page",
+                    "note",
+                    "webpage",
+                    "publication",
+                    "manual"
+                  ]
+                },
+                "locator": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 500
+                },
+                "excerpt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 500
+                },
+                "local_only": {
+                  "type": "boolean",
+                  "default": false
+                }
+              }
+            },
+            "minItems": 0,
+            "maxItems": 12
+          }
+        }
+      },
+      "maxItems": 6
+    }
+  },
+  "$defs": {
+    "freshness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "as_of"
+      ],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "fresh",
+            "stale",
+            "unavailable",
+            "not_configured"
+          ]
+        },
+        "as_of": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 300
+        }
+      }
+    }
+  }
+}

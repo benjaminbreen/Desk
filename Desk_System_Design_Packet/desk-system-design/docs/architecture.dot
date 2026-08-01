@@ -1,0 +1,44 @@
+digraph DeskArchitecture {
+  graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.45, ranksep=0.85, fontname="Helvetica", fontsize=12, splines=spline];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, color="#737373", fillcolor="#F7F7F4", fontcolor="#171717", margin="0.15,0.11"];
+  edge [color="#737373", penwidth=1.15, arrowsize=0.68];
+
+  subgraph cluster_phone {
+    label="iPHONE APP"; color="#9A9A96"; style="rounded";
+    phone_today [label="Today"];
+    phone_capture [label="Capture\nPhotos · VisionKit"];
+    phone_library [label="Library · Review"];
+  }
+
+  subgraph cluster_cloud {
+    label="PRIVATE iCLOUD"; color="#718396"; style="rounded";
+    cloud_records [label="CloudKit records", fillcolor="#EDF2F5"];
+    cloud_assets [label="Selected CKAssets", fillcolor="#EDF2F5"];
+  }
+
+  subgraph cluster_mac {
+    label="macOS APP"; color="#5D655F"; style="rounded";
+    mac_ui [label="Today · Review · Library"];
+    cloud_store [label="Cloud-backed\nCore Data store", fillcolor="#EFF1EE"];
+    local_store [label="Mac-local store\nGmail bodies · indexes", fillcolor="#EFF1EE"];
+    gmail [label="Gmail poller\npersonal + UCSC", fillcolor="#EFF1EE"];
+    editorial [label="Editorial sources\nPhotos collection · HN favorites", fillcolor="#EFF1EE"];
+    processing [label="Apple Vision OCR\noptional local model", fillcolor="#EFF1EE"];
+  }
+
+  phone_today -> cloud_records [dir=both];
+  phone_library -> cloud_records [dir=both];
+  phone_capture -> cloud_assets;
+  cloud_records -> cloud_store [dir=both];
+  cloud_assets -> cloud_store [dir=both];
+  mac_ui -> cloud_store [dir=both];
+  gmail -> local_store;
+  gmail -> cloud_store;
+  editorial -> local_store;
+  editorial -> cloud_store;
+  processing -> local_store;
+  processing -> cloud_store;
+
+  note [shape=note, label="Photos keeps originals. Desk keeps immutable managed copies.\nFull Gmail bodies remain in the Mac-local store.\nToday is a deterministic live projection.", fillcolor="#FFFDF7", color="#9B8652", fontsize=9.5];
+  note -> local_store [style=dashed, arrowhead=none, color="#9B8652"];
+}
