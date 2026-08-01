@@ -45,5 +45,31 @@ final class DeskCoreTests: XCTestCase {
         XCTAssertFalse(PrivacyCapabilities.failClosed.hostedResearchAllowed)
         XCTAssertFalse(PrivacyCapabilities.failClosed.exportAllowed)
     }
-}
 
+    func testRevisionPreservesIdentityAndIncrementsVersion() throws {
+        let createdAt = Date(timeIntervalSince1970: 100)
+        let updatedAt = Date(timeIntervalSince1970: 200)
+        let original = try Commitment(
+            title: "Draft the note",
+            origin: .manual,
+            detail: "  Context for the work  ",
+            createdAt: createdAt
+        )
+
+        let revision = try original.revised(
+            title: "Draft the revised note",
+            status: .inProgress,
+            detail: "Updated context",
+            nextAction: "Write the opening paragraph",
+            dueDate: nil,
+            at: updatedAt
+        )
+
+        XCTAssertEqual(revision.id, original.id)
+        XCTAssertEqual(revision.createdAt, createdAt)
+        XCTAssertEqual(revision.updatedAt, updatedAt)
+        XCTAssertEqual(revision.revision, 1)
+        XCTAssertEqual(revision.status, .inProgress)
+        XCTAssertEqual(original.detail, "Context for the work")
+    }
+}

@@ -107,12 +107,62 @@ final class DeskPersistenceTests: XCTestCase {
     func testManualCommitmentWritesToCloudConfiguration() async throws {
         let coordinator = try makeInMemoryCoordinator()
         try await coordinator.loadPersistentStores()
-        let commitment = try Commitment(title: "Synthetic commitment", origin: .manual)
+        let dueDate = Date(timeIntervalSince1970: 10_000)
+        let commitment = try Commitment(
+            title: "Synthetic commitment",
+            origin: .manual,
+            detail: "A useful reason",
+            nextAction: "Take the first step",
+            dueDate: dueDate
+        )
 
         try await coordinator.saveManualCommitment(commitment)
 
         let count = try await coordinator.recordCount(for: .commitment, in: .privateICloud)
+        let fetched = try await coordinator.fetchCommitments()
         XCTAssertEqual(count, 1)
+        XCTAssertEqual(fetched, [commitment])
+    }
+
+    func testSavingSameCommitmentIsIdempotent() async throws {
+        let coordinator = try makeInMemoryCoordinator()
+        try await coordinator.loadPersistentStores()
+        let commitment = try Commitment(title: "One stable record", origin: .manual)
+
+        try await coordinator.saveManualCommitment(commitment)
+        try await coordinator.saveManualCommitment(commitment)
+
+        let count = try await coordinator.recordCount(for: .commitment, in: .privateICloud)
+        XCTAssertEqual(count, 1)
+    }
+
+    func testNewRevisionUpdatesCommitmentAndRejectsOlderWrite() async throws {
+        let coordinator = try makeInMemoryCoordinator()
+        try await coordinator.loadPersistentStores()
+        let original = try Commitment(title: "Initial title", origin: .manual)
+        let revision = try original.revised(
+            title: "Corrected title",
+            status: .completed,
+            detail: "Finished locally",
+            nextAction: nil,
+            dueDate: nil
+        )
+
+        try await coordinator.saveManualCommitment(original)
+        try await coordinator.saveManualCommitment(revision)
+
+        let commitments = try await coordinator.fetchCommitments()
+        XCTAssertEqual(commitments, [revision])
+
+        do {
+            try await coordinator.saveManualCommitment(original)
+            XCTFail("Expected the older revision to be rejected")
+        } catch {
+            XCTAssertEqual(
+                error as? DeskPersistenceError,
+                .staleRevision(existing: 1, attempted: 0)
+            )
+        }
     }
 
     func testSQLiteStoresPersistRecordsInTheirSeparateConfigurations() async throws {
@@ -142,9 +192,11 @@ final class DeskPersistenceTests: XCTestCase {
         try await reader.loadPersistentStores()
         let localCount = try await reader.recordCount(for: .localOnlyRecord, in: .macLocal)
         let commitmentCount = try await reader.recordCount(for: .commitment, in: .privateICloud)
+        let commitments = try await reader.fetchCommitments()
 
         XCTAssertEqual(localCount, 1)
         XCTAssertEqual(commitmentCount, 1)
+        XCTAssertEqual(commitments.map(\.title), ["Cloud-bound projection"])
     }
 
     private func makeInMemoryCoordinator() throws -> DeskPersistenceCoordinator {

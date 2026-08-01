@@ -24,7 +24,12 @@ final class DeskStoredCommitment: NSManagedObject {
     @NSManaged var title: String?
     @NSManaged var status: String?
     @NSManaged var origin: String?
+    @NSManaged var detail: String?
+    @NSManaged var nextAction: String?
+    @NSManaged var dueDate: Date?
     @NSManaged var createdAt: Date?
+    @NSManaged var updatedAt: Date?
+    @NSManaged var revision: Int64
 }
 
 @objc(DeskStoredLocalOnlyRecord)
@@ -75,7 +80,12 @@ enum DeskManagedObjectModel {
                 attribute("title", type: .stringAttributeType),
                 attribute("status", type: .stringAttributeType),
                 attribute("origin", type: .stringAttributeType),
-                attribute("createdAt", type: .dateAttributeType)
+                attribute("detail", type: .stringAttributeType),
+                attribute("nextAction", type: .stringAttributeType),
+                attribute("dueDate", type: .dateAttributeType),
+                attribute("createdAt", type: .dateAttributeType),
+                attribute("updatedAt", type: .dateAttributeType),
+                attribute("revision", type: .integer64AttributeType, defaultValue: 0)
             ]
         )
 
@@ -129,4 +139,3 @@ enum DeskManagedObjectModel {
         return attribute
     }
 }
-

@@ -109,3 +109,36 @@ struct DeskEmptyRow: View {
     }
 }
 
+struct DeskPrimaryButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(DeskPalette.sheet)
+            .padding(.horizontal, 17)
+            .padding(.vertical, 10)
+            .background(
+                DeskPalette.forest.opacity(configuration.isPressed ? 0.78 : 1),
+                in: RoundedRectangle(cornerRadius: 5)
+            )
+            .contentShape(Rectangle())
+    }
+}
+
+struct DeskSecondaryButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.subheadline.weight(.medium))
+            .foregroundStyle(DeskPalette.ink.opacity(configuration.isPressed ? 0.55 : 1))
+            .padding(.horizontal, 14)
+            .padding(.vertical, 9)
+            .background(
+                DeskPalette.sheet.opacity(configuration.isPressed ? 0.35 : 0.65),
+                in: RoundedRectangle(cornerRadius: 5)
+            )
+            .overlay {
+                RoundedRectangle(cornerRadius: 5)
+                    .stroke(DeskPalette.rule, lineWidth: 1)
+            }
+            .contentShape(Rectangle())
+    }
+}

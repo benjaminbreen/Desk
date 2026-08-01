@@ -40,6 +40,8 @@ public enum DeskPersistenceError: Error, Equatable, Sendable {
     case recordRequiresStore(record: DeskPersistentRecordKind, required: DeskStoreKind)
     case storeNotLoaded(DeskStoreKind)
     case onlyManualCommitmentsSupported
+    case invalidStoredCommitment
+    case staleRevision(existing: Int64, attempted: Int64)
 }
 
 public enum DeskStoreRoutingPolicy {

@@ -1,31 +1,59 @@
 import SwiftUI
 
 struct CaptureView: View {
+    @EnvironmentObject private var model: DeskAppModel
+    @State private var isAddingCommitment = false
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 38) {
                 DeskPageHeader(
                     title: "Capture",
-                    summary: "Save now; describe later. Native capture begins only after the private synchronization boundary is proven."
+                    summary: "Put an obligation into your own words. Desk stores it locally without requiring tags, accounts, or external access."
                 )
 
-                VStack(alignment: .leading, spacing: 14) {
-                    Text("FOUNDATION BOUNDARY")
+                Button {
+                    isAddingCommitment = true
+                } label: {
+                    HStack(spacing: 20) {
+                        Text("01")
+                            .font(.system(.body, design: .serif))
+                            .foregroundStyle(DeskPalette.forest)
+                            .frame(width: 36, alignment: .leading)
+
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("Add commitment")
+                                .font(.system(.title2, design: .serif))
+                            Text("What, why, next action, and an optional due date")
+                                .font(.subheadline)
+                                .foregroundStyle(DeskPalette.muted)
+                        }
+
+                        Spacer()
+                        Image(systemName: "arrow.up.right")
+                            .font(.title3)
+                    }
+                    .padding(.vertical, 22)
+                    .contentShape(Rectangle())
+                    .overlay(alignment: .top) { DeskRule() }
+                    .overlay(alignment: .bottom) { DeskRule() }
+                }
+                .buttonStyle(.plain)
+                .disabled(model.phase != .ready)
+
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("LOCAL BY DESIGN")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(DeskPalette.forest)
-
-                    Text("Capture is intentionally unavailable in M0-01.")
-                        .font(.system(.title2, design: .serif))
-
-                    Text("No Photos permission, camera access, managed copies, OCR, or upload path exists in this build. The shell establishes the destination without pretending those sources are current.")
-                        .font(.body)
+                    Text("Other capture paths remain off until the private storage and provenance rules are proven.")
+                        .font(.system(.title3, design: .serif))
+                    Text("Desk has not requested access to your camera, Photos library, files, or microphone.")
+                        .font(.subheadline)
                         .foregroundStyle(DeskPalette.muted)
-                        .lineSpacing(4)
-                        .fixedSize(horizontal: false, vertical: true)
                 }
-                .padding(24)
+                .padding(22)
                 .frame(maxWidth: 720, alignment: .leading)
-                .background(DeskPalette.sheet.opacity(0.68), in: RoundedRectangle(cornerRadius: 10))
+                .background(DeskPalette.sheet.opacity(0.6), in: RoundedRectangle(cornerRadius: 10))
             }
             .frame(maxWidth: 1080, alignment: .leading)
             .padding(.horizontal, 24)
@@ -34,11 +62,16 @@ struct CaptureView: View {
         }
         .deskSurface()
         .navigationTitle("Capture")
+        .sheet(isPresented: $isAddingCommitment) {
+            CommitmentEditorView()
+                .environmentObject(model)
+        }
     }
 }
 
 #if DEBUG
 #Preview {
     CaptureView()
+        .environmentObject(DeskAppModel())
 }
 #endif

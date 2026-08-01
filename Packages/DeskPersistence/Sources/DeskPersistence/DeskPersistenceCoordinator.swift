@@ -82,20 +82,65 @@ public final class DeskPersistenceCoordinator: @unchecked Sendable {
 
         let store = try persistentStore(for: .privateICloud)
         try await performBackgroundTask { context in
-            let object = DeskStoredCommitment(
-                entity: try Self.entityDescription(
-                    named: DeskManagedObjectModel.commitmentEntityName,
-                    in: context
-                ),
-                insertInto: context
+            let request = NSFetchRequest<DeskStoredCommitment>(
+                entityName: DeskManagedObjectModel.commitmentEntityName
             )
-            object.id = commitment.id
-            object.title = commitment.title
-            object.status = commitment.status.rawValue
-            object.origin = commitment.origin.rawValue
-            object.createdAt = commitment.createdAt
-            context.assign(object, to: store)
+            request.predicate = NSPredicate(format: "id == %@", commitment.id as NSUUID)
+            request.affectedStores = [store]
+            request.fetchLimit = 2
+            let matches = try context.fetch(request)
+
+            guard matches.count < 2 else {
+                throw DeskPersistenceError.invalidStoredCommitment
+            }
+
+            let object: DeskStoredCommitment
+            if let existing = matches.first {
+                if existing.revision > commitment.revision {
+                    throw DeskPersistenceError.staleRevision(
+                        existing: existing.revision,
+                        attempted: commitment.revision
+                    )
+                }
+                if existing.revision == commitment.revision {
+                    guard Self.matches(existing, commitment: commitment) else {
+                        throw DeskPersistenceError.staleRevision(
+                            existing: existing.revision,
+                            attempted: commitment.revision
+                        )
+                    }
+                    return
+                }
+                object = existing
+            } else {
+                object = DeskStoredCommitment(
+                    entity: try Self.entityDescription(
+                        named: DeskManagedObjectModel.commitmentEntityName,
+                        in: context
+                    ),
+                    insertInto: context
+                )
+                context.assign(object, to: store)
+            }
+
+            Self.apply(commitment, to: object)
             try context.save()
+        }
+    }
+
+    public func fetchCommitments() async throws -> [Commitment] {
+        let store = try persistentStore(for: .privateICloud)
+
+        return try await performBackgroundTask { context in
+            let request = NSFetchRequest<DeskStoredCommitment>(
+                entityName: DeskManagedObjectModel.commitmentEntityName
+            )
+            request.affectedStores = [store]
+            request.sortDescriptors = [
+                NSSortDescriptor(key: "updatedAt", ascending: false),
+                NSSortDescriptor(key: "createdAt", ascending: false)
+            ]
+            return try context.fetch(request).map(Self.commitment(from:))
         }
     }
 
@@ -150,6 +195,65 @@ public final class DeskPersistenceCoordinator: @unchecked Sendable {
         return entity
     }
 
+    private static func apply(
+        _ commitment: Commitment,
+        to object: DeskStoredCommitment
+    ) {
+        object.id = commitment.id
+        object.title = commitment.title
+        object.status = commitment.status.rawValue
+        object.origin = commitment.origin.rawValue
+        object.detail = commitment.detail
+        object.nextAction = commitment.nextAction
+        object.dueDate = commitment.dueDate
+        object.createdAt = commitment.createdAt
+        object.updatedAt = commitment.updatedAt
+        object.revision = commitment.revision
+    }
+
+    private static func matches(
+        _ object: DeskStoredCommitment,
+        commitment: Commitment
+    ) -> Bool {
+        object.id == commitment.id &&
+            object.title == commitment.title &&
+            object.status == commitment.status.rawValue &&
+            object.origin == commitment.origin.rawValue &&
+            object.detail == commitment.detail &&
+            object.nextAction == commitment.nextAction &&
+            object.dueDate == commitment.dueDate &&
+            object.createdAt == commitment.createdAt &&
+            object.updatedAt == commitment.updatedAt
+    }
+
+    private static func commitment(from object: DeskStoredCommitment) throws -> Commitment {
+        guard
+            let id = object.id,
+            let title = object.title,
+            let statusValue = object.status,
+            let status = CommitmentStatus(rawValue: statusValue),
+            let originValue = object.origin,
+            let origin = RecordOrigin(rawValue: originValue),
+            origin == .manual,
+            let createdAt = object.createdAt
+        else {
+            throw DeskPersistenceError.invalidStoredCommitment
+        }
+
+        return try Commitment(
+            id: id,
+            title: title,
+            status: status,
+            origin: origin,
+            detail: object.detail,
+            nextAction: object.nextAction,
+            dueDate: object.dueDate,
+            createdAt: createdAt,
+            updatedAt: object.updatedAt ?? createdAt,
+            revision: object.revision
+        )
+    }
+
     private static func makeStoreDescriptions(
         configuration: DeskPersistenceConfiguration
     ) -> [NSPersistentStoreDescription] {
@@ -160,6 +264,11 @@ public final class DeskPersistenceCoordinator: @unchecked Sendable {
         cloud.configuration = DeskManagedObjectModel.cloudConfiguration
         cloud.shouldAddStoreAsynchronously = true
         cloud.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
+        cloud.setOption(
+            true as NSNumber,
+            forKey: NSMigratePersistentStoresAutomaticallyOption
+        )
+        cloud.setOption(true as NSNumber, forKey: NSInferMappingModelAutomaticallyOption)
 
         if configuration.storeType == NSSQLiteStoreType,
            let identifier = configuration.cloudKitContainerIdentifier {

@@ -14,6 +14,8 @@
 		100000000000000000000005 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000005 /* TodayView.swift */; };
 		100000000000000000000006 /* CaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000006 /* CaptureView.swift */; };
 		100000000000000000000007 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000007 /* LibraryView.swift */; };
+		100000000000000000000008 /* DeskAppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000008 /* DeskAppModel.swift */; };
+		100000000000000000000009 /* CommitmentEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000009 /* CommitmentEditorView.swift */; };
 		100000000000000000000011 /* DeskApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000001 /* DeskApp.swift */; };
 		100000000000000000000012 /* DeskDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000002 /* DeskDestination.swift */; };
 		100000000000000000000013 /* DeskRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000003 /* DeskRootView.swift */; };
@@ -21,6 +23,8 @@
 		100000000000000000000015 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000005 /* TodayView.swift */; };
 		100000000000000000000016 /* CaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000006 /* CaptureView.swift */; };
 		100000000000000000000017 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000007 /* LibraryView.swift */; };
+		100000000000000000000018 /* DeskAppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000008 /* DeskAppModel.swift */; };
+		100000000000000000000019 /* CommitmentEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000009 /* CommitmentEditorView.swift */; };
 		100000000000000000000021 /* DeskCore in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000001 /* DeskCore */; };
 		100000000000000000000022 /* DeskCore in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000002 /* DeskCore */; };
 		100000000000000000000023 /* DeskPersistence in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000003 /* DeskPersistence */; };
@@ -35,6 +39,8 @@
 		200000000000000000000005 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
 		200000000000000000000006 /* CaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureView.swift; sourceTree = "<group>"; };
 		200000000000000000000007 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		200000000000000000000008 /* DeskAppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeskAppModel.swift; sourceTree = "<group>"; };
+		200000000000000000000009 /* CommitmentEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommitmentEditorView.swift; sourceTree = "<group>"; };
 		200000000000000000000010 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
 		200000000000000000000011 /* Secrets.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig.example; sourceTree = "<group>"; };
 		200000000000000000000020 /* Desk iOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Desk.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -96,6 +102,7 @@
 				200000000000000000000001 /* DeskApp.swift */,
 				200000000000000000000002 /* DeskDestination.swift */,
 				200000000000000000000003 /* DeskRootView.swift */,
+				200000000000000000000008 /* DeskAppModel.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -106,6 +113,7 @@
 				400000000000000000000006 /* Today */,
 				400000000000000000000007 /* Capture */,
 				400000000000000000000008 /* Library */,
+				40000000000000000000000A /* Commitments */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -140,6 +148,14 @@
 				200000000000000000000004 /* DeskStyle.swift */,
 			);
 			path = Style;
+			sourceTree = "<group>";
+		};
+		40000000000000000000000A /* Commitments */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000009 /* CommitmentEditorView.swift */,
+			);
+			path = Commitments;
 			sourceTree = "<group>";
 		};
 		400000000000000000000010 /* Config */ = {
@@ -275,6 +291,8 @@
 				100000000000000000000005 /* TodayView.swift in Sources */,
 				100000000000000000000006 /* CaptureView.swift in Sources */,
 				100000000000000000000007 /* LibraryView.swift in Sources */,
+				100000000000000000000008 /* DeskAppModel.swift in Sources */,
+				100000000000000000000009 /* CommitmentEditorView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -289,6 +307,8 @@
 				100000000000000000000015 /* TodayView.swift in Sources */,
 				100000000000000000000016 /* CaptureView.swift in Sources */,
 				100000000000000000000017 /* LibraryView.swift in Sources */,
+				100000000000000000000018 /* DeskAppModel.swift in Sources */,
+				100000000000000000000019 /* CommitmentEditorView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
