@@ -10,12 +10,12 @@ struct TodayView: View {
         GeometryReader { geometry in
             ScrollView {
                 Group {
-                    if geometry.size.width >= 760 {
-                        HStack(alignment: .top, spacing: 64) {
+                    if geometry.size.width >= 920 {
+                        HStack(alignment: .top, spacing: 52) {
                             DeskDateBlock(commitmentCount: model.activeCommitments.count)
-                                .frame(width: 210)
+                                .frame(width: 204)
                             phaseContent
-                                .frame(maxWidth: 820)
+                                .frame(maxWidth: .infinity, alignment: .leading)
                         }
                     } else {
                         VStack(alignment: .leading, spacing: 34) {
@@ -27,9 +27,9 @@ struct TodayView: View {
                         }
                     }
                 }
-                .frame(maxWidth: 1130, alignment: .leading)
-                .padding(.horizontal, geometry.size.width >= 760 ? 42 : 20)
-                .padding(.top, geometry.size.width >= 760 ? 48 : 24)
+                .frame(maxWidth: 1120, alignment: .leading)
+                .padding(.horizontal, geometry.size.width >= 920 ? 48 : 24)
+                .padding(.top, geometry.size.width >= 920 ? 52 : 30)
                 .padding(.bottom, 64)
                 .frame(maxWidth: .infinity)
             }
@@ -37,6 +37,7 @@ struct TodayView: View {
         }
         .deskSurface()
         .navigationTitle("Today")
+        #if os(iOS)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button {
@@ -48,6 +49,7 @@ struct TodayView: View {
                 .help("Add a manual commitment")
             }
         }
+        #endif
         .sheet(isPresented: $isAddingCommitment) {
             CommitmentEditorView()
                 .environmentObject(model)
@@ -170,7 +172,7 @@ private struct TodayContent: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             opening
-                .font(.system(.largeTitle, design: .serif))
+                .font(.system(size: 36, weight: .regular, design: .serif))
                 .fontWeight(.regular)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.bottom, 42)
@@ -181,10 +183,11 @@ private struct TodayContent: View {
                 Image(systemName: "calendar")
                     .foregroundStyle(DeskPalette.muted)
                 Text("Calendar access is off. Desk is showing only what you entered manually.")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(DeskPalette.muted)
             }
             .padding(.vertical, 16)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .overlay(alignment: .bottom) { DeskRule() }
 
             Color.clear.frame(height: 34)
@@ -196,15 +199,23 @@ private struct TodayContent: View {
             )
 
             if model.todayCommitments.isEmpty {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 0) {
                     DeskEmptyRow(
                         title: "No manual commitments yet",
                         explanation: "Add only what deserves a place on your desk. Nothing else will be inferred."
                     )
-                    Button("Add the first commitment") { addCommitment() }
-                        .buttonStyle(DeskPrimaryButtonStyle())
-                        .padding(.top, 4)
+
+                    HStack {
+                        Text("Begin with one clear obligation.")
+                            .font(.subheadline)
+                            .foregroundStyle(DeskPalette.muted)
+                        Spacer()
+                        Button("Add the first commitment") { addCommitment() }
+                            .buttonStyle(DeskPrimaryButtonStyle())
+                    }
+                    .padding(.top, 18)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
             } else {
                 ForEach(model.todayCommitments) { commitment in
                     TodayCommitmentRow(
@@ -224,16 +235,23 @@ private struct TodayContent: View {
             Text(freshnessText)
                 .font(.caption)
                 .foregroundStyle(DeskPalette.muted)
-                .padding(.top, 46)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 52)
                 .padding(.bottom, 10)
-                .overlay(alignment: .top) { DeskRule() }
                 .accessibilityLabel(freshnessText)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .animation(
+            motionEnabled ? .snappy(duration: 0.34) : nil,
+            value: model.todayCommitments.map(\.revision)
+        )
     }
+
+    @AppStorage(DeskPreferenceKey.motionEnabled) private var motionEnabled = true
 
     private var opening: Text {
         if model.todayCommitments.isEmpty {
-            return Text("A quiet desk. ") +
+            return Text("A quiet desk.\u{00A0}") +
                 Text("Add one thing worth remembering.")
                 .foregroundColor(DeskPalette.forest)
         }

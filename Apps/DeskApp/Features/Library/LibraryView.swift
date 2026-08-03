@@ -75,13 +75,32 @@ struct LibraryView: View {
             .overlay(alignment: .bottom) { DeskRule(strong: true) }
 
             HStack {
-                Picker("Filter", selection: $filter) {
+                HStack(spacing: 7) {
                     ForEach(LibraryFilter.allCases) { filter in
-                        Text(filter.title).tag(filter)
+                        Button {
+                            withAnimation(.easeOut(duration: 0.18)) {
+                                self.filter = filter
+                            }
+                        } label: {
+                            Text(filter.title)
+                                .font(.subheadline.weight(.medium))
+                                .foregroundStyle(
+                                    self.filter == filter ? DeskPalette.ink : DeskPalette.muted
+                                )
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 34)
+                                .background(
+                                    self.filter == filter ? DeskPalette.forestWash : Color.clear,
+                                    in: RoundedRectangle(cornerRadius: 6)
+                                )
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
-                .pickerStyle(.segmented)
                 .frame(maxWidth: 430)
+                .padding(4)
+                .background(DeskPalette.elevated, in: RoundedRectangle(cornerRadius: 8))
+                .overlay { RoundedRectangle(cornerRadius: 8).stroke(DeskPalette.rule, lineWidth: 1) }
 
                 Spacer()
 

@@ -37,32 +37,34 @@ struct CommitmentEditorView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 28) {
+            VStack(alignment: .leading, spacing: 26) {
                 header
                 titleField
                 contextFields
                 timingFields
                 actions
             }
-            .padding(32)
-            .frame(maxWidth: 620, alignment: .leading)
+            .padding(34)
+            .frame(maxWidth: 580, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .background(DeskPalette.paper)
+        .foregroundStyle(DeskPalette.ink)
+        .background(DeskPalette.paper.ignoresSafeArea())
         .tint(DeskPalette.forest)
         .onAppear { focusedField = .title }
         #if os(macOS)
-        .frame(minWidth: 560, idealWidth: 620, minHeight: 580, idealHeight: 660)
+        .frame(minWidth: 540, idealWidth: 600, minHeight: 550, idealHeight: 620)
         #endif
     }
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(commitment == nil ? "Add commitment" : "Edit commitment")
-                .font(.system(.largeTitle, design: .serif))
+                .font(.system(size: 34, weight: .regular, design: .serif))
+                .foregroundStyle(DeskPalette.ink)
                 .accessibilityAddTraits(.isHeader)
             Text("A manual commitment needs no external source. It remains on this Mac while cloud sync is off.")
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(DeskPalette.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -71,13 +73,22 @@ struct CommitmentEditorView: View {
     private var titleField: some View {
         VStack(alignment: .leading, spacing: 10) {
             fieldLabel("What needs doing")
-            TextField("Write the commitment in your own words", text: $title)
-                .font(.system(.title2, design: .serif))
-                .textFieldStyle(.plain)
-                .focused($focusedField, equals: .title)
-                .submitLabel(.next)
-                .onSubmit { focusedField = .detail }
-                .padding(.vertical, 8)
+            ZStack(alignment: .leading) {
+                if title.isEmpty {
+                    Text("Write the commitment in your own words")
+                        .font(.system(.title2, design: .serif))
+                        .foregroundStyle(DeskPalette.muted.opacity(0.82))
+                        .allowsHitTesting(false)
+                }
+                TextField("", text: $title)
+                    .font(.system(.title2, design: .serif))
+                    .foregroundStyle(DeskPalette.ink)
+                    .textFieldStyle(.plain)
+                    .focused($focusedField, equals: .title)
+                    .submitLabel(.next)
+                    .onSubmit { focusedField = .detail }
+            }
+            .padding(.vertical, 8)
             DeskRule(strong: true)
         }
     }
@@ -86,23 +97,39 @@ struct CommitmentEditorView: View {
         VStack(alignment: .leading, spacing: 22) {
             VStack(alignment: .leading, spacing: 9) {
                 fieldLabel("Why it matters", optional: true)
-                TextField("A sentence of context", text: $detail, axis: .vertical)
-                    .textFieldStyle(.plain)
-                    .lineLimit(2...4)
-                    .focused($focusedField, equals: .detail)
-                    .submitLabel(.next)
-                    .onSubmit { focusedField = .nextAction }
-                    .padding(.vertical, 7)
+                ZStack(alignment: .topLeading) {
+                    if detail.isEmpty {
+                        Text("A sentence of context")
+                            .foregroundStyle(DeskPalette.muted.opacity(0.82))
+                            .allowsHitTesting(false)
+                    }
+                    TextField("", text: $detail, axis: .vertical)
+                        .textFieldStyle(.plain)
+                        .foregroundStyle(DeskPalette.ink)
+                        .lineLimit(2...4)
+                        .focused($focusedField, equals: .detail)
+                        .submitLabel(.next)
+                        .onSubmit { focusedField = .nextAction }
+                }
+                .padding(.vertical, 7)
                 DeskRule()
             }
 
             VStack(alignment: .leading, spacing: 9) {
                 fieldLabel("Smallest next action", optional: true)
-                TextField("The first concrete step", text: $nextAction, axis: .vertical)
-                    .textFieldStyle(.plain)
-                    .lineLimit(1...3)
-                    .focused($focusedField, equals: .nextAction)
-                    .padding(.vertical, 7)
+                ZStack(alignment: .topLeading) {
+                    if nextAction.isEmpty {
+                        Text("The first concrete step")
+                            .foregroundStyle(DeskPalette.muted.opacity(0.82))
+                            .allowsHitTesting(false)
+                    }
+                    TextField("", text: $nextAction, axis: .vertical)
+                        .textFieldStyle(.plain)
+                        .foregroundStyle(DeskPalette.ink)
+                        .lineLimit(1...3)
+                        .focused($focusedField, equals: .nextAction)
+                }
+                .padding(.vertical, 7)
                 DeskRule()
             }
         }
@@ -129,17 +156,43 @@ struct CommitmentEditorView: View {
 
             VStack(alignment: .leading, spacing: 9) {
                 fieldLabel("State")
-                Picker("State", selection: $status) {
+                HStack(spacing: 8) {
                     ForEach(CommitmentStatus.manualChoices, id: \.self) { status in
-                        Text(status.displayName).tag(status)
+                        Button {
+                            withAnimation(.easeOut(duration: 0.18)) {
+                                self.status = status
+                            }
+                        } label: {
+                            Text(status.displayName)
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(
+                                    self.status == status ? DeskPalette.ink : DeskPalette.ink.opacity(0.72)
+                                )
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 34)
+                                .background(
+                                    self.status == status ? DeskPalette.forestWash : Color.clear,
+                                    in: RoundedRectangle(cornerRadius: 6)
+                                )
+                                .overlay {
+                                    RoundedRectangle(cornerRadius: 6)
+                                        .stroke(
+                                            self.status == status ? DeskPalette.forest : DeskPalette.rule,
+                                            lineWidth: 1
+                                        )
+                                }
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
-                .labelsHidden()
-                .pickerStyle(.segmented)
             }
         }
-        .padding(20)
-        .background(DeskPalette.sheet.opacity(0.6), in: RoundedRectangle(cornerRadius: 10))
+        .padding(18)
+        .background(DeskPalette.elevated, in: RoundedRectangle(cornerRadius: 10))
+        .overlay {
+            RoundedRectangle(cornerRadius: 10)
+                .stroke(DeskPalette.rule.opacity(0.8), lineWidth: 1)
+        }
     }
 
     private var actions: some View {
@@ -163,6 +216,7 @@ struct CommitmentEditorView: View {
             Text(text.uppercased())
                 .font(.caption.weight(.semibold))
                 .tracking(0.5)
+                .foregroundStyle(DeskPalette.ink)
             if optional {
                 Text("OPTIONAL")
                     .font(.caption2)
@@ -224,4 +278,3 @@ extension CommitmentStatus {
         }
     }
 }
-
