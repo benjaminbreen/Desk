@@ -85,7 +85,7 @@ final class DeskAppModel: ObservableObject {
                 dueDate: dueDate
             )
             try await coordinator.saveManualCommitment(commitment)
-            if todayCommitmentIDs.count < 3, commitment.status.isActive {
+            if todayCommitmentIDs.count < todayLimit, commitment.status.isActive {
                 todayCommitmentIDs.append(commitment.id)
             }
             try await refresh()
@@ -136,6 +136,14 @@ final class DeskAppModel: ObservableObject {
         await changeStatus(of: commitment, to: .confirmed)
     }
 
+    func applyTodayLimit(_ requestedLimit: Int) {
+        let limit = min(max(requestedLimit, 1), 5)
+        let activeIDs = activeCommitments.map(\.id)
+        let retained = todayCommitmentIDs.filter { activeIDs.contains($0) }
+        let additions = activeIDs.filter { !retained.contains($0) }
+        todayCommitmentIDs = Array((retained + additions).prefix(limit))
+    }
+
     private func changeStatus(
         of commitment: Commitment,
         to status: CommitmentStatus
@@ -160,9 +168,14 @@ final class DeskAppModel: ObservableObject {
 
         if resetToday {
             todayCommitmentIDs = Array(
-                commitments.filter { $0.status.isActive }.prefix(3).map(\.id)
+                commitments.filter { $0.status.isActive }.prefix(todayLimit).map(\.id)
             )
         }
+    }
+
+    private var todayLimit: Int {
+        let stored = UserDefaults.standard.integer(forKey: DeskPreferenceKey.todayLimit)
+        return stored == 0 ? 3 : min(max(stored, 1), 5)
     }
 
     private func present(_ error: Error, title: String) {
